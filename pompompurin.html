@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>돌아서면 더 귀여운, 푸린이의 탱글한 하루</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Jua for ultra-rounded cute typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght=300..700&family=Jua&display=swap" rel="stylesheet">
+    <!-- FontAwesome for interactive cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        custard: {
+                            100: '#FFFDF0',
+                            200: '#FFF9D4',
+                            300: '#FCE79C',
+                            400: '#FAD56B',
+                            500: '#F4BE37',
+                        },
+                        caramel: {
+                            100: '#F5E6D3',
+                            500: '#9C6F44',
+                            700: '#704214',
+                            900: '#4A2807',
+                        },
+                        puddingRed: '#E15A5A',
+                    },
+                    fontFamily: {
+                        round: ['Jua', 'Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Jua', 'Fredoka', sans-serif;
+            background-color: #FFFDF0;
+            color: #704214;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Float Animation for background items */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: float 4.5s ease-in-out infinite;
+        }
+
+        /* Bounce Squish Action for feedback - High Fidelity GPU Acceleration */
+        @keyframes squish {
+            0%, 100% { transform: scale(1, 1) translateZ(0); }
+            30% { transform: scale(1.15, 0.85) translateZ(0); }
+            50% { transform: scale(0.9, 1.1) translateZ(0); }
+            80% { transform: scale(1.05, 0.95) translateZ(0); }
+        }
+        .animate-squish {
+            animation: squish 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+
+        /* Playful Butt Wiggle with GPU Support */
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg) scale(1) translateZ(0); }
+            25% { transform: rotate(-5deg) scale(1.02) translateZ(0); }
+            75% { transform: rotate(5deg) scale(1.02) translateZ(0); }
+        }
+        .animate-wiggle {
+            animation: wiggle 0.4s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        /* ZZZ Sleep Particles rising up */
+        @keyframes zzz {
+            0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+            40% { opacity: 1; }
+            100% { opacity: 0; transform: translate(18px, -30px) scale(1.3); }
+        }
+        .zzz-1 { animation: zzz 2.2s infinite 0s; }
+        .zzz-2 { animation: zzz 2.2s infinite 0.7s; }
+        .zzz-3 { animation: zzz 2.2s infinite 1.4s; }
+
+        /* Hardware Acceleration Wrapper to avoid subpixel breaking during scale */
+        .smooth-scale-target {
+            will-change: transform;
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFDF0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #F4BE37;
+            border-radius: 20px;
+            border: 4px solid #FFFDF0;
+        }
+    </style>
+</head>
+<body class="selection:bg-custard-400 selection:text-caramel-900">
+
+    <!-- Sound toggle fixed top-right -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="sound-btn" onclick="toggleSound()" class="bg-white/90 hover:bg-white border-4 border-caramel-700 px-4 py-2 rounded-full shadow-lg text-caramel-700 transition flex items-center gap-2 font-bold text-sm md:text-base">
+            <i id="sound-icon" class="fas fa-volume-up text-amber-500"></i>
+            <span id="sound-text">소리 켬</span>
+        </button>
+    </div>
+
+    <!-- Soft Cloud-like Decorative Ornaments -->
+    <div class="absolute top-20 left-4 md:left-12 opacity-40 pointer-events-none animate-float" style="animation-delay: 0.3s;">
+        <i class="fas fa-cloud text-white text-5xl md:text-7xl"></i>
+    </div>
+    <div class="absolute top-48 right-4 md:right-16 opacity-40 pointer-events-none animate-float" style="animation-delay: 1.2s;">
+        <i class="fas fa-cloud text-white text-6xl md:text-8xl"></i>
+    </div>
+
+    <!-- HERO SECTION (Intro: Welcome & Basket Interaction) -->
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center relative px-4 pt-16 pb-12 overflow-hidden bg-gradient-to-b from-custard-200 to-custard-100">
+        <div class="max-w-4xl w-full text-center flex flex-col items-center z-10">
+            <!-- Branding Tag & Title -->
+            <span class="bg-puddingRed text-white px-5 py-2 rounded-full text-lg md:text-xl font-bold shadow-md transform -rotate-2 inline-block mb-4 hover:rotate-2 transition-transform duration-300 cursor-pointer">
+                🍮 "돌아서면 더 귀여운, 푸린이의 탱글한 하루"
+            </span>
+            <h1 class="text-4xl md:text-7xl font-extrabold text-caramel-700 tracking-wide leading-tight mb-4 drop-shadow">
+                폼폼푸린의 달콤한 방에<br class="block md:hidden"> 오신 것을 환영해요!
+            </h1>
+            <p class="text-lg md:text-2xl text-caramel-500 font-medium mb-12 max-w-xl">
+                어랏, 푸린이가 어디 갔지? <br class="hidden md:inline">
+                <span class="text-puddingRed font-extrabold">바구니</span>를 살짝 두드려(클릭) 푸린이를 깨워주세요!
+            </p>
+
+            <!-- Interactive Basket Container -->
+            <div class="relative w-64 h-64 md:w-80 md:h-80 cursor-pointer flex items-center justify-center" onclick="openBasket()">
+                
+                <!-- Hero Purin Image with high-end premium hand-drawn SVG fallback -->
+                <div id="hero-purin-wrapper" class="absolute bottom-12 w-48 md:w-60 transition-all duration-700 ease-out transform translate-y-24 opacity-0 scale-75 flex justify-center z-10 smooth-scale-target">
+                    <!-- High-Fidelity Multi-tier Fallback chain: Namu Wiki URL 1 -> SVG -->
+                    <img id="img-f2b3b1-hero" src="https://i.namu.wiki/i/PjCbkFp5HU2sQTeXpGZatzjBBs6L9HrJ0WKVHtBd_gee5e99MpmXdGKdPV9MsBG5mu5iwTCtBbi8oRbSuCRD2bK8x6RklI3DzA0D3S0sIk7iTMo678TfvqiJqa5jcF3R9STRS_4Mjh3dSyEn1pgGKQ.webp" alt="Pompompurin" class="w-full h-auto filter drop-shadow-md object-contain" onerror="handleHeroError(this)">
+                    
+                    <!-- SVG Fallback -->
+                    <div id="fallback-f2b3b1-hero" class="hidden w-full aspect-square">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <g fill="#4A2511" stroke="#4A2511" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M 46 76 C 18 80, 12 124, 46 118" />
+                                <path d="M 154 76 C 182 80, 188 124, 154 118" />
+                                <path d="M 39 125 C 23 133, 22 148, 39 150" />
+                                <path d="M 161 125 C 177 133, 178 148, 161 150" />
+                                <rect x="62" y="158" width="28" height="20" rx="10" />
+                                <rect x="110" y="158" width="28" height="20" rx="10" />
+                                <path d="M 100 55 C 44 55, 36 82, 36 112 C 36 146, 52 164, 100 164 C 148 164, 164 146, 164 112 C 164 82, 156 55, 100 55 Z" />
+                                <path d="M 68 53 C 68 40, 132 40, 132 53 Z" />
+                                <rect x="96" y="32" width="8" height="15" rx="4" />
+                            </g>
+                            <g stroke-linejoin="round" stroke-linecap="round">
+                                <path d="M 46 76 C 18 80, 12 124, 46 118" fill="#FFF4A3" />
+                                <path d="M 154 76 C 182 80, 188 124, 154 118" fill="#FFF4A3" />
+                                <path d="M 39 125 C 23 133, 22 148, 39 150" fill="#FFF4A3" />
+                                <path d="M 161 125 C 177 133, 178 148, 161 150" fill="#FFF4A3" />
+                                <rect x="62" y="158" width="28" height="20" rx="10" fill="#FFF4A3" />
+                                <rect x="110" y="158" width="28" height="20" rx="10" fill="#FFF4A3" />
+                                <path d="M 100 55 C 44 55, 36 82, 36 112 C 36 146, 52 164, 100 164 C 148 164, 164 146, 164 112 C 164 82, 156 55, 100 55 Z" fill="#FFF4A3" />
+                                <path d="M 68 53 C 68 40, 132 40, 132 53 Z" fill="#7C2C32" />
+                                <rect x="96" y="32" width="8" height="15" rx="4" fill="#7C2C32" />
+                            </g>
+                            <g fill="#4A2511">
+                                <circle cx="75" cy="110" r="5.5" />
+                                <circle cx="125" cy="110" r="5.5" />
+                                <path d="M 93 118 Q 100 124 100 118 Q 100 124 107 118" fill="none" stroke="#4A2511" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M 96 113 Q 100 109 104 113 Z" />
+                            </g>
+                            <ellipse cx="58" cy="120" rx="11" ry="7" fill="#FFAEC9" opacity="0.85"/>
+                            <ellipse cx="142" cy="120" rx="11" ry="7" fill="#FFAEC9" opacity="0.85"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Wicker Basket Foreground -->
+                <div id="basket-body" class="absolute bottom-0 w-52 h-36 md:w-64 md:h-44 bg-gradient-to-t from-caramel-500 to-caramel-100 border-4 border-caramel-700 rounded-b-3xl shadow-xl flex flex-col justify-end p-4 transition-transform duration-300 hover:scale-105 z-20">
+                    <!-- Basket Texture Lines -->
+                    <div class="w-full h-full flex flex-col justify-between opacity-20 pointer-events-none">
+                        <div class="h-1 bg-caramel-700 w-full rounded"></div>
+                        <div class="h-1 bg-caramel-700 w-full rounded"></div>
+                        <div class="h-1 bg-caramel-700 w-full rounded"></div>
+                        <div class="h-1 bg-caramel-700 w-full rounded"></div>
+                    </div>
+                </div>
+
+                <!-- Basket Lid -->
+                <div id="basket-lid" class="absolute bottom-32 md:bottom-40 w-56 h-10 md:w-68 md:h-12 bg-caramel-500 border-4 border-caramel-700 rounded-full shadow-md transition-all duration-500 origin-right z-30">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-8 h-4 bg-puddingRed rounded-full border-2 border-caramel-700"></div>
+                </div>
+            </div>
+
+            <!-- Bubble Speech Bubble -->
+            <div id="hero-bubble" class="mt-8 bg-white border-4 border-caramel-700 px-6 py-4 rounded-3xl relative shadow-lg max-w-sm transform scale-0 transition-transform duration-500">
+                <p class="text-lg md:text-xl font-bold text-caramel-700">
+                    "바구니 문을 열어줘서 고마워 왈! 🐶 나랑 같이 놀러 갈래?"
+                </p>
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-b-[15px] border-b-white filter drop-shadow-[-3px_-3px_0px_rgba(112,66,20,1)] z-[-1]"></div>
+            </div>
+
+            <div class="mt-16 animate-bounce">
+                <a href="#about" class="text-caramel-500 hover:text-caramel-700 text-3xl transition">
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION (Introducing Pompompurin) -->
+    <section id="about" class="py-24 px-4 bg-white relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-caramel-700 mb-4">
+                    🍮 폼폼푸린의 사랑스러운 세계
+                </h2>
+                <div class="w-24 h-2 bg-custard-400 mx-auto rounded-full"></div>
+                <p class="text-lg text-caramel-500 mt-4 max-w-2xl mx-auto">
+                    커스터드 푸딩을 닮아 보기만 해도 입안 가득 달콤함이 채워지는 푸린이! <br>
+                    둥글둥글하고 포근한 일상 속 다섯 가지 매력 포인트를 소개합니다.
+                </p>
+            </div>
+
+            <!-- 5 Charming Points (Cards) Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                
+                <!-- Card 1: Deadly Butt -->
+                <div class="bg-custard-100 border-4 border-caramel-700 rounded-3xl p-6 shadow-xl hover:-translate-y-2 transition-transform duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-16 h-16 bg-custard-300 border-4 border-caramel-700 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                            🍑
+                        </div>
+                        <h3 class="text-2xl font-bold text-caramel-700 mb-3">1. 시선강탈 치명적 뒷태</h3>
+                        <p class="text-caramel-500 leading-relaxed">
+                            폼폼푸린의 최고 매력 포인트는 바로 복숭아처럼 귀엽고 통통한 엉덩이! 뒷모습에 콕 찍힌 시그니처 갈색 별표(*) 마크는 전 세계 팬들을 무장해제시키는 킬링포인트랍니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <span class="text-sm bg-puddingRed text-white px-3 py-1 rounded-full font-bold">#심쿵뒷태</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Shoe Collector -->
+                <div class="bg-custard-100 border-4 border-caramel-700 rounded-3xl p-6 shadow-xl hover:-translate-y-2 transition-transform duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-16 h-16 bg-custard-300 border-4 border-caramel-700 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                            🥿
+                        </div>
+                        <h3 class="text-2xl font-bold text-caramel-700 mb-3">2. 비밀스러운 신발 수집가</h3>
+                        <p class="text-caramel-500 leading-relaxed">
+                            의외의 귀여운 비밀 취미! 바로 주인이 벗어둔 신발을 한 짝씩 모아 구석에 숨겨두는 것이에요. 슬리퍼, 가죽구두 등 가리지 않고 수집한답니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <span class="text-sm bg-puddingRed text-white px-3 py-1 rounded-full font-bold">#취미는신발찾기</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Gymnastics & Nap (Integrating Gymnastics Image) -->
+                <div class="bg-custard-100 border-4 border-caramel-700 rounded-3xl p-6 shadow-xl hover:-translate-y-2 transition-transform duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-16 h-16 bg-custard-300 border-4 border-caramel-700 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                            🏃‍♂️
+                        </div>
+                        <h3 class="text-2xl font-bold text-caramel-700 mb-3">3. 푸딩체조와 달콤한 낮잠</h3>
+                        <p class="text-caramel-500 leading-relaxed mb-4">
+                            말랑말랑한 몸을 지키기 위해 아침마다 둥글둥글 체조를 해요! 체조가 끝난 뒤엔 커다란 베개 밑에 들어가 낮잠 자는 것을 좋아해요.
+                        </p>
+                        
+                        <!-- Hybrid image slot with 3rd Image (Gymnastics) -->
+                        <div class="w-full h-44 overflow-hidden rounded-2xl border-4 border-caramel-700 bg-[#E8F5E9] relative flex items-center justify-center shadow-md">
+                            <img id="img-f2b69d" src="https://i.namu.wiki/i/9aijHlPgN-gVtECtim1_fhUAvKZF8hEGGdi6qis5nFHd4T2ISKQ3aEcttxFFzvyQqEC15eMlojMIxaCqCXGu9SrcUKsP9zaPhUb1QmiFE7RLG6CB5Fm0xZ_1ozrr1x2zNGJ2RoA-TuRHeC89T5ARlA.webp" alt="신나게 체조하는 푸린이" class="w-full h-full object-cover rounded-xl" onerror="handleGymnasticsError(this)">
+                            
+                            <!-- Master Class Hand-drawn Fallback -->
+                            <div id="fallback-f2b69d" class="hidden w-full h-full absolute inset-0 bg-gradient-to-b from-[#87CEEB] to-[#9CCC65] p-3 flex flex-col justify-between overflow-hidden">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex gap-1 opacity-80"><span class="text-white text-xs">☁️</span><span class="text-white text-sm">☁️</span></div>
+                                    <span class="text-amber-400 text-lg animate-pulse">☀️</span>
+                                </div>
+                                <div class="relative w-full h-24 flex justify-center items-end">
+                                    <div class="absolute bottom-2 flex gap-1 justify-center w-full opacity-60">
+                                        <div class="w-3.5 h-14 bg-amber-100 border-2 border-caramel-700 rounded-t"></div>
+                                        <div class="w-3.5 h-14 bg-amber-100 border-2 border-caramel-700 rounded-t"></div>
+                                        <div class="w-3.5 h-14 bg-amber-100 border-2 border-caramel-700 rounded-t"></div>
+                                    </div>
+                                    <svg viewBox="0 0 100 100" class="w-20 h-20 z-10 filter drop-shadow">
+                                        <g fill="#4A2511" stroke="#4A2511" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M 33 46 C 18 22, 34 10, 40 36" />
+                                            <path d="M 67 46 C 82 22, 66 10, 60 36" />
+                                            <path d="M 23 65 C 13 60, 15 50, 23 54" />
+                                            <path d="M 77 65 C 87 60, 85 50, 77 54" />
+                                            <path d="M 50 38 C 24 38, 20 54, 20 68 C 20 86, 28 92, 50 92 C 72 92, 80 86, 80 68 C 80 54, 76 38, 50 38 Z" />
+                                            <ellipse cx="50" cy="38" rx="16" ry="6" />
+                                        </g>
+                                        <g stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M 33 46 C 18 22, 34 10, 40 36" fill="#FFF4A3" />
+                                            <path d="M 67 46 C 82 22, 66 10, 60 36" fill="#FFF4A3" />
+                                            <path d="M 23 65 C 13 60, 15 50, 23 54" fill="#FFF4A3" />
+                                            <path d="M 77 65 C 87 60, 85 50, 77 54" fill="#FFF4A3" />
+                                            <path d="M 50 38 C 24 38, 20 54, 20 68 C 20 86, 28 92, 50 92 C 72 92, 80 86, 80 68 C 80 54, 76 38, 50 38 Z" fill="#FFF4A3" />
+                                            <ellipse cx="50" cy="38" rx="16" ry="6" fill="#7C2C32" />
+                                        </g>
+                                        <circle cx="41" cy="58" r="2.5" fill="#4A2511"/>
+                                        <circle cx="59" cy="58" r="2.5" fill="#4A2511"/>
+                                        <path d="M 47 62 Q 50 66 53 62" fill="none" stroke="#4A2511" stroke-width="3" stroke-linecap="round"/>
+                                        <ellipse cx="32" cy="64" rx="5" ry="3" fill="#FFAEC9" opacity="0.8"/>
+                                        <ellipse cx="68" cy="64" rx="5" ry="3" fill="#FFAEC9" opacity="0.8"/>
+                                    </svg>
+                                    <span class="absolute bottom-1 right-2 text-xl z-20">🐥</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <span class="text-sm bg-puddingRed text-white px-3 py-1 rounded-full font-bold">#특기는꿀잠</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Hate Alone (Integrating Friends Image) -->
+                <div class="bg-custard-100 border-4 border-caramel-700 rounded-3xl p-6 shadow-xl hover:-translate-y-2 transition-transform duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-16 h-16 bg-custard-300 border-4 border-caramel-700 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                            🤝
+                        </div>
+                        <h3 class="text-2xl font-bold text-caramel-700 mb-3">4. 혼자 있는 건 싫어!</h3>
+                        <p class="text-caramel-500 leading-relaxed mb-4">
+                            사교적인 성격이지만 외로움을 타요. 친구들과 다 함께 모여 꼬옥 붙어서 따뜻한 시간을 보내는 것을 가장 애정하고 행복해한답니다.
+                        </p>
+                        
+                        <!-- Hybrid image slot with 2nd Image (Friends) -->
+                        <div class="w-full h-44 overflow-hidden rounded-2xl border-4 border-caramel-700 relative flex items-center justify-center shadow-md">
+                            <img id="img-f2b67e" src="https://i.namu.wiki/i/UMWwPK0k_PvcwCNRpnVvXCk1jvcc4VzEeuZDp-I1--hePHnMP-Xn8l0PiALcRKIXIZ-nwDl13_-X0mGnGZpsm2Ujhjzf24jd2Bhr3ISAtWbExWm-yy2KVfVBF6n-syikqdawYzjugb8C5MWGSOrpPw.webp" alt="친구들과 뭉쳐있는 푸린이" class="w-full h-full object-cover rounded-xl" onerror="handleFriendsError(this)">
+                            
+                            <!-- Fallback -->
+                            <div id="fallback-f2b67e" class="hidden w-full h-full absolute inset-0 bg-[#FFA000] p-3 flex flex-col justify-between overflow-hidden">
+                                <div class="flex justify-between items-center px-1">
+                                    <span class="text-xs text-amber-900 font-extrabold tracking-widest bg-amber-200/80 px-2 py-0.5 rounded-full">🍒 꼬옥 붙어있을래!</span>
+                                </div>
+                                <div class="relative w-full h-28 flex justify-center items-end">
+                                    <div class="absolute bottom-1 left-2 text-2xl z-20 animate-bounce" style="animation-delay: 0.2s;">🐿️</div>
+                                    <div class="absolute bottom-1 left-8 text-xl z-20 animate-bounce">🐹</div>
+                                    <div class="absolute bottom-1 right-6 text-2xl z-20 animate-bounce" style="animation-delay: 0.4s;">🐰</div>
+                                    <svg viewBox="0 0 100 100" class="w-24 h-24 z-10 filter drop-shadow">
+                                        <g fill="#4A2511" stroke="#4A2511" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M 28 42 C 10 44, 10 68, 28 64" />
+                                            <path d="M 72 42 C 90 44, 90 68, 72 64" />
+                                            <path d="M 50 34 C 24 34, 20 50, 20 64 C 20 82, 28 88, 50 88 C 72 88, 80 82, 80 64 C 80 50, 76 34, 50 34 Z" />
+                                            <ellipse cx="50" cy="30" rx="16" ry="6" />
+                                        </g>
+                                        <g stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M 28 42 C 10 44, 10 68, 28 64" fill="#FFF4A3" />
+                                            <path d="M 72 42 C 90 44, 90 68, 72 64" fill="#FFF4A3" />
+                                            <path d="M 50 34 C 24 34, 20 50, 20 64 C 20 82, 28 88, 50 88 C 72 88, 80 82, 80 64 C 80 50, 76 34, 50 34 Z" fill="#FFF4A3" />
+                                            <ellipse cx="50" cy="30" rx="16" ry="6" fill="#7C2C32" />
+                                        </g>
+                                        <circle cx="41" cy="51" r="2.5" fill="#4A2511"/>
+                                        <circle cx="59" cy="51" r="2.5" fill="#4A2511"/>
+                                        <ellipse cx="32" cy="56" rx="4.5" ry="2.5" fill="#FFAEC9" opacity="0.85"/>
+                                        <ellipse cx="68" cy="56" rx="4.5" ry="2.5" fill="#FFAEC9" opacity="0.85"/>
+                                        <path d="M 46 54 Q 50 58 54 54" fill="none" stroke="#4A2511" stroke-width="3" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <span class="text-sm bg-puddingRed text-white px-3 py-1 rounded-full font-bold">#사랑둥이</span>
+                    </div>
+                </div>
+
+                <!-- Card 5: Pudding Visual -->
+                <div class="bg-custard-100 border-4 border-caramel-700 rounded-3xl p-6 shadow-xl hover:-translate-y-2 transition-transform duration-300 flex flex-col justify-between group md:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="w-16 h-16 bg-custard-300 border-4 border-caramel-700 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                            🍮
+                        </div>
+                        <h3 class="text-2xl font-bold text-caramel-700 mb-3">5. 달콤 탱글한 푸딩 비주얼</h3>
+                        <p class="text-caramel-500 leading-relaxed">
+                            갈색 베레모를 얹은 노란색 몸뚱이는 마치 카라멜 시럽을 얹은 커스터드 푸딩 그 자체! 쓰다듬으면 쫀득하고 젤리처럼 사르르 녹아내릴 것만 같은 매력을 자랑합니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <span class="text-sm bg-puddingRed text-white px-3 py-1 rounded-full font-bold">#걸어다니는푸딩</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PLAYGROUND SECTION (Interactive Experience) -->
+    <section id="playground" class="py-24 px-4 bg-custard-200 border-t-8 border-b-8 border-caramel-700 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-8 bg-repeat-x opacity-30" style="background-image: radial-gradient(circle at 10px -5px, transparent 12px, #704214 13px);"></div>
+
+        <div class="max-w-6xl mx-auto z-10 relative">
+            <div class="text-center mb-16">
+                <span class="text-sm bg-caramel-700 text-white px-4 py-1.5 rounded-full font-extrabold uppercase tracking-widest">Interactive Game Zone</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-caramel-700 mt-3 mb-4">
+                    푸린이와 함께하는 달콤한 놀이터 🕹️
+                </h2>
+                <p class="text-lg text-caramel-500 max-w-xl mx-auto">
+                    푸딩을 먹이고, 뒤를 돌려 엉덩이를 흔들거나, 비밀스러운 방에서 숨겨둔 신발들을 찾아보세요!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                
+                <!-- PLAYGROUND 1: Feed Pudding & Gymnastics/Nap Mode -->
+                <div class="bg-white border-4 border-caramel-700 rounded-3xl p-6 md:p-8 flex flex-col justify-between shadow-2xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl md:text-3xl font-extrabold text-caramel-700">🍮 푸린이에게 냠냠 푸딩 피딩</h3>
+                            <span class="text-3xl">🥄</span>
+                        </div>
+                        <p class="text-caramel-500 mb-6">
+                            화면 우측의 <strong class="text-puddingRed">푸딩 접시</strong>를 클릭하여 푸린이에게 간식을 주세요! <br>
+                            푸린이가 푸딩을 먹을수록 엉덩이가 더 탱글해지고 특별한 메시지를 남깁니다.
+                        </p>
+
+                        <!-- Tangle Gauge Bar -->
+                        <div class="mb-6 bg-custard-200 border-4 border-caramel-700 rounded-full p-1 relative overflow-hidden">
+                            <div id="gauge-bar" class="bg-gradient-to-r from-puddingRed to-orange-400 h-6 rounded-full transition-all duration-300 w-1/5 shadow-inner"></div>
+                            <span id="gauge-text" class="absolute inset-0 flex items-center justify-center font-black text-caramel-700 text-sm md:text-base">탱글 게이지 20%</span>
+                        </div>
+
+                        <!-- Feeding Playground Frame -->
+                        <div class="bg-custard-100 border-4 border-caramel-700 rounded-2xl h-72 relative overflow-hidden flex items-center justify-center">
+                            
+                            <!-- Sleeping ZZZ visual particles -->
+                            <div id="sleep-zzz" class="absolute top-12 left-1/3 flex-col gap-1 hidden">
+                                <span class="font-extrabold text-caramel-700 text-xl zzz-1">Z</span>
+                                <span class="font-extrabold text-caramel-700 text-2xl zzz-2 ml-3">z</span>
+                                <span class="font-extrabold text-caramel-700 text-3xl zzz-3 ml-6">z</span>
+                            </div>
+
+                            <!-- Pompompurin Interactive Model -->
+                            <div id="playground-purin" class="w-44 h-44 md:w-52 md:h-52 transition-all duration-300 origin-bottom smooth-scale-target flex items-center justify-center">
+                                <!-- Default (Namu Wiki Image 1) -->
+                                <img id="purin-idle-img" src="https://i.namu.wiki/i/PjCbkFp5HU2sQTeXpGZatzjBBs6L9HrJ0WKVHtBd_gee5e99MpmXdGKdPV9MsBG5mu5iwTCtBbi8oRbSuCRD2bK8x6RklI3DzA0D3S0sIk7iTMo678TfvqiJqa5jcF3R9STRS_4Mjh3dSyEn1pgGKQ.webp" class="w-full h-full object-contain" alt="가만히 있는 푸린이">
+                                <!-- Active Eating (Line Sticker Image) -->
+                                <img id="purin-eating-img" src="https://stickershop.line-scdn.net/stickershop/v1/product/7067/LINEStorePC/main.png?v=1" class="hidden w-full h-full object-contain" alt="먹방 푸린이">
+                            </div>
+
+                            <!-- Interactive Spoon-Feeder Pudding -->
+                            <div id="clickable-pudding" onclick="feedPudding()" class="absolute bottom-6 right-8 cursor-pointer transform hover:scale-110 active:scale-95 transition-transform duration-200">
+                                <div class="bg-amber-100 p-2 rounded-full border-4 border-caramel-700 shadow-md">
+                                    <svg viewBox="0 0 100 100" class="w-16 h-16">
+                                        <ellipse cx="50" cy="80" rx="35" ry="12" fill="#EAD5C3" stroke="#704214" stroke-width="4"/>
+                                        <path d="M 25 72 L 32 45 C 33 40, 67 40, 68 45 L 75 72 Z" fill="#FAD56B" stroke="#704214" stroke-width="4" stroke-linejoin="round"/>
+                                        <path d="M 31 46 C 35 43, 65 43, 69 46 C 68 53, 32 53, 31 46 Z" fill="#704214"/>
+                                        <circle cx="50" cy="33" r="7" fill="#E15A5A" stroke="#704214" stroke-width="3"/>
+                                        <path d="M 50 26 Q 58 18 63 24" fill="none" stroke="#704214" stroke-width="3" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <span class="absolute -top-3 -right-3 bg-puddingRed text-white text-xs px-2 py-0.5 rounded-full font-bold shadow animate-bounce">Click!</span>
+                            </div>
+
+                            <div id="play-toast" class="absolute bottom-4 left-4 bg-white border-2 border-caramel-700 rounded-full px-4 py-1 text-xs font-bold text-caramel-700 shadow-md">
+                                "푸딩 접시를 눌러 푸린이를 기쁘게 해주세요!"
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Toggle Actions -->
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <button id="btn-gym" onclick="startGymnastics()" class="bg-custard-300 hover:bg-custard-400 border-4 border-caramel-700 py-3.5 rounded-2xl text-caramel-700 font-extrabold shadow-md transform active:scale-95 transition-transform flex items-center justify-center gap-2">
+                            <i class="fas fa-running"></i> 푸딩 체조 시작!
+                        </button>
+                        <button id="btn-nap" onclick="startNap()" class="bg-caramel-100 hover:bg-caramel-700 hover:text-white border-4 border-caramel-700 py-3.5 rounded-2xl text-caramel-700 font-extrabold shadow-md transform active:scale-95 transition-transform flex items-center justify-center gap-2">
+                            <i class="fas fa-moon"></i> 달콤한 낮잠...
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PLAYGROUND 2: Twist Back View & Hidden Shoe Hunt Mini-Game -->
+                <div class="bg-white border-4 border-caramel-700 rounded-3xl p-6 md:p-8 flex flex-col justify-between shadow-2xl relative">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl md:text-3xl font-extrabold text-caramel-700">🍑 뒷태 뽐내기 & 숨은 신발 찾기</h3>
+                            <span class="text-3xl">👟</span>
+                        </div>
+                        <p class="text-caramel-500 mb-6">
+                            푸린이는 <strong class="text-caramel-700">신발 수집가</strong>예요! 방 구석구석에 숨겨둔 
+                            <span class="text-puddingRed font-extrabold">주인의 슬리퍼 3개</span>를 클릭해서 찾아주세요. <br>
+                            그리고 <span class="text-puddingRed font-extrabold">"돌아서기"</span> 버튼을 눌러 치명적인 별표(*) 엉덩이를 구경하세요!
+                        </p>
+
+                        <!-- Shoe Hunt Score Badge -->
+                        <div class="flex items-center justify-between mb-4 bg-custard-100 p-3 rounded-2xl border-2 border-caramel-700">
+                            <span class="font-bold text-caramel-700"><i class="fas fa-key text-yellow-500 mr-2"></i> 발견한 신발 수량</span>
+                            <span id="shoe-count-badge" class="bg-puddingRed text-white px-4 py-1.5 rounded-full text-sm font-extrabold">0 / 3 개 발견</span>
+                        </div>
+
+                        <!-- Mini room background scene containing hidden elements -->
+                        <div class="bg-amber-50 border-4 border-caramel-700 rounded-2xl h-72 relative overflow-hidden flex items-center justify-center">
+                            
+                            <!-- Hidden Shoe 1 (Behind the cute plant) -->
+                            <div id="hidden-shoe-1" onclick="collectShoe(1)" class="absolute bottom-6 left-6 cursor-pointer z-10 transition-transform hover:scale-110">
+                                <div class="relative">
+                                    <div class="absolute -top-1 -right-2 transform rotate-45 w-6 h-3 bg-pink-400 border-2 border-caramel-700 rounded-full"></div>
+                                    <div class="w-10 h-10 bg-orange-200 border-2 border-caramel-700 rounded-b-lg"></div>
+                                    <div class="w-12 h-3 bg-orange-400 border-2 border-caramel-700 rounded-full -mt-1"></div>
+                                    <div class="absolute -top-6 left-1 w-8 h-8 bg-green-500 rounded-full border-2 border-caramel-700"></div>
+                                    <div class="absolute -top-8 -left-2 w-7 h-7 bg-green-400 rounded-full border-2 border-caramel-700"></div>
+                                </div>
+                            </div>
+
+                            <!-- Hidden Shoe 2 (Under the table leg) -->
+                            <div id="hidden-shoe-2" onclick="collectShoe(2)" class="absolute bottom-4 right-20 cursor-pointer z-10 transition-transform hover:scale-110">
+                                <div class="relative">
+                                    <div class="absolute bottom-0 -left-1 transform -rotate-12 w-6 h-3 bg-sky-300 border-2 border-caramel-700 rounded-full"></div>
+                                    <div class="w-16 h-8 bg-amber-200 border-2 border-caramel-700 rounded-t-lg"></div>
+                                    <div class="flex justify-between px-1">
+                                        <div class="w-2 h-6 bg-amber-400 border-2 border-caramel-700"></div>
+                                        <div class="w-2 h-6 bg-amber-400 border-2 border-caramel-700"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hidden Shoe 3 (Inside the brown basket top) -->
+                            <div id="hidden-shoe-3" onclick="collectShoe(3)" class="absolute top-10 right-8 cursor-pointer z-10 transition-transform hover:scale-110">
+                                <div class="relative">
+                                    <div class="w-16 h-2 bg-caramel-500 rounded border-2 border-caramel-700"></div>
+                                    <div class="absolute -top-4 left-4 w-7 h-4 bg-yellow-400 border-2 border-caramel-700 rounded-t-full"></div>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Pompompurin Character (Toggles between FRONT/BACK view using precise image urls) -->
+                            <div id="interactive-butt-purin" class="w-44 h-44 md:w-52 md:h-52 transition-all duration-500 smooth-scale-target flex items-center justify-center">
+                                <!-- Default (Namu Wiki Image 1) -->
+                                <img id="purin-direction-img" src="https://i.namu.wiki/i/PjCbkFp5HU2sQTeXpGZatzjBBs6L9HrJ0WKVHtBd_gee5e99MpmXdGKdPV9MsBG5mu5iwTCtBbi8oRbSuCRD2bK8x6RklI3DzA0D3S0sIk7iTMo678TfvqiJqa5jcF3R9STRS_4Mjh3dSyEn1pgGKQ.webp" class="w-full h-full object-contain cursor-pointer" onclick="bounceButt()" alt="푸린이">
+                            </div>
+
+                            <div id="butt-touch-indicator" class="absolute inset-x-0 bottom-4 text-center pointer-events-none hidden">
+                                <span class="bg-puddingRed text-white text-xs px-3 py-1 rounded-full font-bold shadow animate-bounce">
+                                    🍑 엉덩이를 꾹꾹 클릭(터치)해보세요!
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action: Twist to show off butt -->
+                    <div class="mt-8 flex gap-4">
+                        <button id="btn-twist" onclick="togglePurinDirection()" class="w-full bg-puddingRed hover:bg-red-500 text-white border-4 border-caramel-700 py-3.5 rounded-2xl font-extrabold shadow-md transform active:scale-95 transition-transform flex items-center justify-center gap-2">
+                            <i class="fas fa-sync-alt"></i> <span id="twist-text">뒤돌아서 엉덩이 뽐내기!</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION (Ending: "점점 더 커질 거야!" & Interactive Air Pump) -->
+    <section id="grow" class="py-24 px-4 bg-gradient-to-b from-custard-100 to-custard-200 border-b-8 border-caramel-700 relative overflow-hidden flex flex-col items-center">
+        <div class="absolute top-10 left-10 text-puddingRed opacity-20 animate-float text-4xl"><i class="fas fa-heart"></i></div>
+        <div class="absolute bottom-10 right-10 text-puddingRed opacity-20 animate-float text-5xl" style="animation-delay: 2s;"><i class="fas fa-heart"></i></div>
+
+        <div class="max-w-4xl w-full text-center z-10 flex flex-col items-center">
+            <span class="bg-caramel-700 text-white text-sm px-4 py-1.5 rounded-full font-bold mb-4">Purin's Ultimate Dream</span>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-caramel-700 mb-6 leading-tight">
+                "나는 매일매일<br class="block md:hidden"> 점점 더 커질 거야!" 🌟
+            </h2>
+            <p class="text-lg md:text-xl text-caramel-500 mb-12 max-w-xl">
+                하트 펌프를 힘껏 꾹꾹 눌러 푸린이에게 커다란 사랑과 에너지를 채워주세요. <br>
+                사랑의 힘으로 점점 거대해지는 거인 푸린이를 구경하세요!
+            </p>
+
+            <!-- Huge scale-changing Purin Container with perfect antialiasing -->
+            <div class="h-80 md:h-96 flex items-end justify-center mb-12 relative w-full">
+                <div id="growing-purin" class="w-48 md:w-60 transition-all duration-300 origin-bottom transform relative flex justify-center smooth-scale-target">
+                    
+                    <!-- Floating Crown (Visible when scale is high) -->
+                    <div id="giant-crown" class="absolute -top-12 w-16 h-16 hidden z-20 animate-bounce">
+                        <svg viewBox="0 0 100 100" class="w-full h-full filter drop-shadow">
+                            <path d="M 15 75 L 30 25 L 50 50 L 70 25 L 85 75 Z" fill="#F4BE37" stroke="#704214" stroke-width="6" stroke-linejoin="round"/>
+                            <circle cx="30" cy="25" r="6" fill="#E15A5A" stroke="#704214" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="6" fill="#3B82F6" stroke="#704214" stroke-width="3"/>
+                            <circle cx="70" cy="25" r="6" fill="#10B981" stroke="#704214" stroke-width="3"/>
+                        </svg>
+                    </div>
+
+                    <!-- Dual-Layer Image Fallback: Namu Wiki URL 1 -->
+                    <img id="img-f2b3b1-giant" src="https://i.namu.wiki/i/PjCbkFp5HU2sQTeXpGZatzjBBs6L9HrJ0WKVHtBd_gee5e99MpmXdGKdPV9MsBG5mu5iwTCtBbi8oRbSuCRD2bK8x6RklI3DzA0D3S0sIk7iTMo678TfvqiJqa5jcF3R9STRS_4Mjh3dSyEn1pgGKQ.webp" alt="Growing Pompompurin" class="w-full h-auto filter drop-shadow-2xl object-contain" onerror="handleGiantError(this)">
+                    
+                    <!-- Highly Resilient High-Fidelity SVG Fallback -->
+                    <div id="fallback-f2b3b1-giant" class="hidden w-full aspect-square">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <g fill="#4A2511" stroke="#4A2511" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M 46 76 C 18 80, 12 124, 46 118" />
+                                <path d="M 154 76 C 182 80, 188 124, 154 118" />
+                                <path d="M 39 125 C 23 133, 22 148, 39 150" />
+                                <path d="M 161 125 C 177 133, 178 148, 161 150" />
+                                <rect x="62" y="158" width="28" height="20" rx="10" />
+                                <rect x="110" y="158" width="28" height="20" rx="10" />
+                                <path d="M 100 55 C 44 55, 36 82, 36 112 C 36 146, 52 164, 100 164 C 148 164, 164 146, 164 112 C 164 82, 156 55, 100 55 Z" />
+                                <path d="M 68 53 C 68 40, 132 40, 132 53 Z" />
+                                <rect x="96" y="32" width="8" height="15" rx="4" />
+                            </g>
+                            <g stroke-linejoin="round" stroke-linecap="round">
+                                <path d="M 46 76 C 18 80, 12 124, 46 118" fill="#FFF4A3" />
+                                <path d="M 154 76 C 182 80, 188 124, 154 118" fill="#FFF4A3" />
+                                <path d="M 39 125 C 23 133, 22 148, 39 150" fill="#FFF4A3" />
+                                <path d="M 161 125 C 177 133, 178 148, 161 150" fill="#FFF4A3" />
+                                <rect x="62" y="158" width="28" height="20" rx="10" fill="#FFF4A3" />
+                                <rect x="110" y="158" width="28" height="20" rx="10" fill="#FFF4A3" />
+                                <path d="M 100 55 C 44 55, 36 82, 36 112 C 36 146, 52 164, 100 164 C 148 164, 164 146, 164 112 C 164 82, 156 55, 100 55 Z" fill="#FFF4A3" />
+                                <path d="M 68 53 C 68 40, 132 40, 132 53 Z" fill="#7C2C32" />
+                                <rect x="96" y="32" width="8" height="15" rx="4" fill="#7C2C32" />
+                            </g>
+                            <g fill="#4A2511">
+                                <circle cx="75" cy="110" r="5.5" />
+                                <circle cx="125" cy="110" r="5.5" />
+                                <path d="M 93 118 Q 100 124 100 118 Q 100 124 107 118" fill="none" stroke="#4A2511" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M 96 113 Q 100 109 104 113 Z" />
+                            </g>
+                            <ellipse cx="58" cy="120" rx="11" ry="7" fill="#FFAEC9" opacity="0.85"/>
+                            <ellipse cx="142" cy="120" rx="11" ry="7" fill="#FFAEC9" opacity="0.85"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div id="giant-speech" class="absolute top-0 bg-white border-4 border-caramel-700 px-4 py-2.5 rounded-2xl shadow-md text-sm md:text-base font-black text-caramel-700 transition duration-300 opacity-0 transform translate-y-4 z-30">
+                    "으아아 더 커진다구-!" 🍮
+                </div>
+            </div>
+
+            <!-- Interactive Love Air Pump Button -->
+            <button id="btn-pump" onclick="pumpLove()" class="bg-puddingRed hover:bg-red-500 text-white text-xl md:text-2xl border-4 border-caramel-700 px-8 py-5 rounded-3xl font-extrabold shadow-lg hover:-translate-y-1 transform active:translate-y-0.5 active:scale-95 transition-all duration-150 flex items-center gap-3">
+                <i class="fas fa-heartbeat animate-pulse text-white"></i> 하트 뿜뿜! 사랑 더하기
+            </button>
+            <div class="mt-4 flex gap-4 text-sm font-bold text-caramel-500">
+                <span>현재 크기 계수: <span id="scale-badge" class="text-puddingRed">1.0x</span></span>
+                <span>•</span>
+                <span id="reset-size-btn" onclick="resetSize()" class="cursor-pointer underline hover:text-caramel-700">크기 초기화</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUESTBOOK SECTION (Fan Message Board) -->
+    <section id="guestbook" class="py-24 px-4 bg-white relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-caramel-700 mb-4">
+                    💌 푸린이에게 한마디 남겨주세요!
+                </h2>
+                <p class="text-caramel-500">
+                    전 세계 푸린이 팬들과 함께 아늑하고 따뜻한 덕담 벽을 채워나가요.
+                </p>
+            </div>
+
+            <!-- Write Message Form Card -->
+            <div class="bg-custard-100 border-4 border-caramel-700 rounded-3xl p-6 shadow-xl mb-12">
+                <form id="msg-form" onsubmit="submitComment(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-caramel-700 mb-1">닉네임</label>
+                            <input type="text" id="form-nick" required placeholder="귀여운 닉네임" class="w-full px-4 py-3 border-4 border-caramel-700 rounded-2xl focus:outline-none focus:border-custard-500 font-bold bg-white text-caramel-700 placeholder-caramel-500/50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-caramel-700 mb-1">좋아하는 아이콘 선택</label>
+                            <div class="flex gap-2 h-[52px]">
+                                <input type="hidden" id="form-icon" value="🍮">
+                                <button type="button" onclick="selectFormIcon(this, '🍮')" class="icon-selector flex-1 bg-white border-4 border-caramel-700 rounded-2xl text-xl flex items-center justify-center hover:bg-custard-300 transition duration-150 ring-4 ring-transparent border-custard-500 bg-custard-200">🍮</button>
+                                <button type="button" onclick="selectFormIcon(this, '🍑')" class="icon-selector flex-1 bg-white border-4 border-caramel-700 rounded-2xl text-xl flex items-center justify-center hover:bg-custard-300 transition duration-150">🍑</button>
+                                <button type="button" onclick="selectFormIcon(this, '👟')" class="icon-selector flex-1 bg-white border-4 border-caramel-700 rounded-2xl text-xl flex items-center justify-center hover:bg-custard-300 transition duration-150">👟</button>
+                                <button type="button" onclick="selectFormIcon(this, '🐶')" class="icon-selector flex-1 bg-white border-4 border-caramel-700 rounded-2xl text-xl flex items-center justify-center hover:bg-custard-300 transition duration-150">🐶</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-caramel-700 mb-1">메시지</label>
+                        <textarea id="form-text" required rows="3" placeholder="푸린이 엉덩이가 최고 귀여워요! 사르르 녹는 맛 왈!" class="w-full px-4 py-3 border-4 border-caramel-700 rounded-2xl focus:outline-none focus:border-custard-500 font-bold bg-white text-caramel-700 placeholder-caramel-500/50 resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-caramel-700 hover:bg-caramel-900 text-white py-3.5 rounded-2xl font-extrabold shadow-md transform active:scale-95 transition-transform flex items-center justify-center gap-2 text-lg">
+                        <i class="fas fa-paper-plane"></i> 방명록 남기기
+                    </button>
+                </form>
+            </div>
+
+            <!-- Comment Stream/Board -->
+            <div id="comment-board" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Comments injected dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-caramel-900 text-caramel-100 py-16 px-4 border-t-8 border-caramel-700 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto z-10 relative space-y-6">
+            <div class="flex justify-center gap-3 text-4xl text-custard-400">
+                <span class="animate-bounce" style="animation-delay: 0.1s;">🍮</span>
+                <span class="animate-bounce" style="animation-delay: 0.3s;">🐶</span>
+                <span class="animate-bounce" style="animation-delay: 0.5s;">🍑</span>
+            </div>
+            
+            <h3 class="text-2xl md:text-3xl font-extrabold text-white">폼폼푸린의 달콤한 탱글 하우스</h3>
+            <p class="text-sm md:text-base text-caramel-100 max-w-md mx-auto opacity-80 leading-relaxed">
+                본 웹사이트는 산리오 캐릭터 폼폼푸린을 사랑하는 팬들을 위해 제작된 팬아트 웹사이트입니다. 모든 캐릭터의 저작권은 Sanrio Co., Ltd.에 있습니다.
+            </p>
+            
+            <div class="flex justify-center gap-4 text-2xl pt-2">
+                <a href="#" class="hover:text-custard-300 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-custard-300 transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-custard-300 transition"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <div class="text-xs opacity-60 pt-6">
+                &copy; 2026 Pompompurin Fan Club. All sweets and wiggles reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Web Audio Sound System ---
+        let audioCtx = null;
+        let isSoundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playPopSound(freqStart = 300, freqEnd = 600, duration = 0.15) {
+            if (!isSoundEnabled) return;
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            try {
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freqStart, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freqEnd, audioCtx.currentTime + duration);
+
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {
+                console.error("Audio trigger failed: ", e);
+            }
+        }
+
+        function playChord() {
+            if (!isSoundEnabled) return;
+            initAudio();
+            let freqs = [261.63, 329.63, 392.00, 523.25]; // C major chord
+            freqs.forEach((f, index) => {
+                setTimeout(() => {
+                    playPopSound(f, f * 1.4, 0.18);
+                }, index * 90);
+            });
+        }
+
+        // --- Multi-tier Fallback Image Handlers ---
+        function handleHeroError(img) {
+            console.warn("NamuWiki Hero Image failed, trying SVG fallback.");
+            img.classList.add('hidden');
+            document.getElementById('fallback-f2b3b1-hero').classList.remove('hidden');
+        }
+
+        function handleGymnasticsError(img) {
+            console.warn("NamuWiki Gymnastics Image failed, trying SVG fallback.");
+            img.classList.add('hidden');
+            document.getElementById('fallback-f2b69d').classList.remove('hidden');
+        }
+
+        function handleFriendsError(img) {
+            console.warn("NamuWiki Friends Image failed, trying SVG fallback.");
+            img.classList.add('hidden');
+            document.getElementById('fallback-f2b67e').classList.remove('hidden');
+        }
+
+        function handleGiantError(img) {
+            console.warn("NamuWiki Giant Image failed, trying SVG fallback.");
+            img.classList.add('hidden');
+            document.getElementById('fallback-f2b3b1-giant').classList.remove('hidden');
+        }
+
+        function toggleSound() {
+            isSoundEnabled = !isSoundEnabled;
+            const soundIcon = document.getElementById('sound-icon');
+            const soundText = document.getElementById('sound-text');
+            if (isSoundEnabled) {
+                soundIcon.className = "fas fa-volume-up text-amber-500";
+                soundText.innerText = "소리 켬";
+                playPopSound();
+            } else {
+                soundIcon.className = "fas fa-volume-mute text-gray-400";
+                soundText.innerText = "음소거";
+            }
+        }
+
+        // --- HERO SECTION: Basket Animation ---
+        let isBasketOpen = false;
+        function openBasket() {
+            if (isBasketOpen) return;
+            isBasketOpen = true;
+
+            playPopSound(160, 420, 0.32);
+
+            const lid = document.getElementById('basket-lid');
+            lid.style.transform = "translateY(-40px) rotate(45deg)";
+            lid.style.opacity = "0";
+
+            const purin = document.getElementById('hero-purin-wrapper');
+            purin.style.opacity = "1";
+            purin.style.transform = "translateY(-40px) scale(1)";
+
+            setTimeout(() => {
+                const bubble = document.getElementById('hero-bubble');
+                bubble.style.transform = "scale(1)";
+                playPopSound(440, 880, 0.18);
+            }, 550);
+        }
+
+        // --- STREAMING_CHUNK: Setting up Game State Logic ---
+        // --- PLAYGROUND 1: Feeding Pudding, Gym & Sleeping States ---
+        let feedCount = 0;
+        let isSleeping = false;
+        let isGymnasting = false;
+
+        function feedPudding() {
+            if (isSleeping) {
+                showToast("쉿! 푸린이가 꿀잠을 자는 중이에요. 체조를 먼저 시작해 깨워주세요!");
+                return;
+            }
+
+            const pudding = document.getElementById('clickable-pudding');
+            pudding.classList.add('animate-squish');
+            setTimeout(() => { pudding.classList.remove('animate-squish'); }, 700);
+
+            // Toggle visuals for eating state (Namu Wiki Idle -> Line Sticker Eating)
+            document.getElementById('purin-idle-img').classList.add('hidden');
+            document.getElementById('purin-eating-img').classList.remove('hidden');
+            
+            playPopSound(380, 680, 0.08);
+            setTimeout(() => {
+                playPopSound(580, 880, 0.14);
+            }, 70);
+
+            feedCount++;
+            if (feedCount > 10) feedCount = 10;
+            updateGauge();
+
+            const purin = document.getElementById('playground-purin');
+            purin.style.transform = "scale(1.18, 0.82)";
+            
+            setTimeout(() => {
+                purin.style.transform = "scale(1)";
+                // Reset visuals back to Idle (Namu Wiki)
+                document.getElementById('purin-idle-img').classList.remove('hidden');
+                document.getElementById('purin-eating-img').classList.add('hidden');
+            }, 800);
+        }
+
+        function updateGauge() {
+            const bar = document.getElementById('gauge-bar');
+            const text = document.getElementById('gauge-text');
+            const pct = Math.min((feedCount * 10) + 20, 100);
+            
+            bar.style.width = `${pct}%`;
+            text.innerText = `탱글 게이지 ${pct}%`;
+
+            if (pct >= 100) {
+                showToast("🎉 축하해요! 푸린이가 가장 맛있는 특급 탱글탱글 상태에 도달했어요! 🍑");
+            } else if (pct > 60) {
+                showToast("냠냠! 푸린이의 볼때기가 더 토실토실해져 가요!");
+            } else {
+                showToast("푸딩은 정말 최고야! 왈왈!");
+            }
+        }
+
+        function startGymnastics() {
+            isSleeping = false;
+            isGymnasting = true;
+            
+            document.getElementById('sleep-zzz').classList.add('hidden');
+            
+            const purin = document.getElementById('playground-purin');
+            purin.style.animation = "wiggle 0.28s ease-in-out infinite alternate";
+
+            playPopSound(280, 580, 0.35);
+            showToast("하나 둘, 둥글둥글 체조 시작! 몸이 말랑말랑해요!");
+        }
+
+        function startNap() {
+            isGymnasting = false;
+            isSleeping = true;
+            
+            const purin = document.getElementById('playground-purin');
+            purin.style.animation = "none";
+            
+            document.getElementById('sleep-zzz').classList.remove('hidden');
+
+            purin.style.animation = "float 2.2s ease-in-out infinite";
+
+            playPopSound(480, 180, 0.45);
+            showToast("드러누워 새근새근... 베개 속에서 달콤한 꿈을 꾸는 중이에요.");
+        }
+
+        // --- STREAMING_CHUNK: Implementing Direction Twist & Shoe hunting ---
+        // --- PLAYGROUND 2: Twist Back View & Hidden Shoe Hunt ---
+        let currentDirection = 'front';
+        let shoesCollected = [false, false, false];
+
+        function togglePurinDirection() {
+            const twistText = document.getElementById('twist-text');
+            const indicator = document.getElementById('butt-touch-indicator');
+            const purinImg = document.getElementById('purin-direction-img');
+            
+            playPopSound(380, 780, 0.22);
+
+            if (currentDirection === 'front') {
+                currentDirection = 'back';
+                twistText.innerText = "정면 보여주기!";
+                indicator.classList.remove('hidden');
+                
+                // Show the requested Kakao Butt Image
+                purinImg.src = "https://item.kakaocdn.net/do/20cad0f1a223f17fbeaea4fb9e3c691515b3f4e3c2033bfd702a321ec6eda72c";
+                purinImg.alt = "푸린이 뒷태";
+                
+            } else {
+                currentDirection = 'front';
+                twistText.innerText = "뒤돌아서 엉덩이 뽐내기!";
+                indicator.classList.add('hidden');
+                
+                // Reset to default Namu Wiki 1 Image
+                purinImg.src = "https://i.namu.wiki/i/PjCbkFp5HU2sQTeXpGZatzjBBs6L9HrJ0WKVHtBd_gee5e99MpmXdGKdPV9MsBG5mu5iwTCtBbi8oRbSuCRD2bK8x6RklI3DzA0D3S0sIk7iTMo678TfvqiJqa5jcF3R9STRS_4Mjh3dSyEn1pgGKQ.webp";
+                purinImg.alt = "푸린이 정면";
+            }
+        }
+
+        function bounceButt() {
+            const canvasContainer = document.getElementById('interactive-butt-purin');
+            playPopSound(220, 420, 0.18);
+            
+            canvasContainer.style.transform = "scale(1.18, 0.85)";
+            setTimeout(() => {
+                canvasContainer.style.transform = "scale(0.88, 1.12)";
+            }, 120);
+            setTimeout(() => {
+                canvasContainer.style.transform = "scale(1)";
+            }, 250);
+
+            if (currentDirection === 'back') {
+                showToast("🍑 꺄핫! 탱글탱글한 별표(*) 엉덩이가 말랑해요!");
+            } else {
+                showToast("🐶 안녕! 나를 콕 찌르니까 더 행복해 왈!");
+            }
+        }
+
+        function collectShoe(id) {
+            if (shoesCollected[id - 1]) return;
+            shoesCollected[id - 1] = true;
+
+            const targetShoe = document.getElementById(`hidden-shoe-${id}`);
+            targetShoe.style.opacity = '0.3';
+            targetShoe.style.pointerEvents = 'none';
+
+            playPopSound(480, 980, 0.3);
+
+            const totalCollected = shoesCollected.filter(Boolean).length;
+            const badge = document.getElementById('shoe-count-badge');
+            badge.innerText = `${totalCollected} / 3 개 발견`;
+
+            if (totalCollected === 3) {
+                badge.className = "bg-green-500 text-white px-4 py-1.5 rounded-full text-sm font-extrabold animate-bounce";
+                playChord();
+                showToast("🎉 야호! 푸린이가 방구석에 숨겨둔 3가지 신발 보물을 모두 찾았어요! 일등 탐정이시네요! 🕵️");
+            } else {
+                showToast(`수집 성공! 구두를 한 개 찾았어요. 남은 신발은 ${3 - totalCollected}개!`);
+            }
+        }
+
+        // --- CTA SECTION: Pump love & Grow Giant Purin ---
+        let purinSize = 1.0;
+        function pumpLove() {
+            if (purinSize >= 2.2) {
+                showToast("방이 너무 좁아서 푸린이가 더 커질 자리가 없어요! 🏡 (크기 초기화 버튼으로 재시작 가능)");
+                return;
+            }
+
+            purinSize += 0.15;
+            const sizeBadge = document.getElementById('scale-badge');
+            sizeBadge.innerText = `${purinSize.toFixed(2)}x`;
+
+            const growingPurin = document.getElementById('growing-purin');
+            
+            growingPurin.style.transform = `scale(${purinSize * 1.05}, ${purinSize * 0.9})`;
+            setTimeout(() => {
+                growingPurin.style.transform = `scale(${purinSize})`;
+            }, 120);
+
+            playPopSound(160 + (purinSize * 110), 380 + (purinSize * 110), 0.22);
+
+            if (purinSize >= 1.4) {
+                document.getElementById('giant-crown').classList.remove('hidden');
+            }
+
+            const bubble = document.getElementById('giant-speech');
+            bubble.style.opacity = '1';
+            bubble.style.transform = `translateY(${-45 * purinSize}px)`;
+
+            if (purinSize >= 2.0) {
+                bubble.innerText = "👑 푸딩 왕국의 거인 푸린님 등장!";
+            } else if (purinSize >= 1.5) {
+                bubble.innerText = "어이쿠! 사랑이 가득 차오른다구!";
+            } else {
+                bubble.innerText = "점점 더 커진다구-!";
+            }
+        }
+
+        function resetSize() {
+            purinSize = 1.0;
+            const sizeBadge = document.getElementById('scale-badge');
+            sizeBadge.innerText = `1.0x`;
+
+            const growingPurin = document.getElementById('growing-purin');
+            growingPurin.style.transform = `scale(1)`;
+
+            document.getElementById('giant-crown').classList.add('hidden');
+
+            const bubble = document.getElementById('giant-speech');
+            bubble.style.opacity = '0';
+            bubble.style.transform = "translateY(16px)";
+
+            playPopSound(580, 180, 0.28);
+            showToast("푸린이가 원래의 귀여운 컴팩트 사이즈로 돌아왔어요!");
+        }
+
+        // --- GUESTBOOK SECTION: Local Storage Guestbook Stream ---
+        let comments = [
+            { id: 1, name: "폼폼덕후", text: "방구석 신발 다 찾았다! 엉덩이 진짜 말랑쫄깃해 보여요 어쩌죠 ㅠㅠ", icon: "🍑" },
+            { id: 2, name: "마카롱친구", text: "푸딩 10개 먹이니까 엉덩이 터질 것 같아요 ㅋㅋㅋ 최고의 힐링 페이지!", icon: "🍮" }
+        ];
+
+        window.onload = function() {
+            const stored = localStorage.getItem('pompom_comments');
+            if (stored) {
+                comments = JSON.parse(stored);
+            }
+            renderComments();
+        };
+
+        function selectFormIcon(element, icon) {
+            document.querySelectorAll('.icon-selector').forEach(btn => {
+                btn.className = "icon-selector flex-1 bg-white border-4 border-caramel-700 rounded-2xl text-xl flex items-center justify-center hover:bg-custard-300 transition duration-150";
+            });
+            element.className = "icon-selector flex-1 bg-custard-200 border-4 border-custard-500 rounded-2xl text-xl flex items-center justify-center transition duration-150 ring-4 ring-transparent";
+            document.getElementById('form-icon').value = icon;
+            playPopSound();
+        }
+
+        function submitComment(e) {
+            e.preventDefault();
+            const nickname = document.getElementById('form-nick').value;
+            const icon = document.getElementById('form-icon').value;
+            const text = document.getElementById('form-text').value;
+
+            const newComment = {
+                id: Date.now(),
+                name: nickname,
+                icon: icon,
+                text: text
+            };
+
+            comments.unshift(newComment);
+            localStorage.setItem('pompom_comments', JSON.stringify(comments));
+            renderComments();
+
+            document.getElementById('form-nick').value = '';
+            document.getElementById('form-text').value = '';
+
+            playChord();
+            showToast("방명록에 소중한 마음이 등재되었어요!");
+        }
+
+        function renderComments() {
+            const container = document.getElementById('comment-board');
+            container.innerHTML = '';
+
+            comments.forEach(c => {
+                const card = document.createElement('div');
+                card.className = "bg-custard-100 border-4 border-caramel-700 rounded-2xl p-4 flex gap-4 shadow-md transform hover:rotate-1 hover:scale-[1.02] transition duration-200";
+                
+                card.innerHTML = `
+                    <div class="w-12 h-12 bg-white border-2 border-caramel-700 rounded-full flex items-center justify-center text-2xl shrink-0">
+                        ${c.icon}
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-caramel-700 text-base md:text-lg">${c.name}</span>
+                        </div>
+                        <p class="text-sm md:text-base text-caramel-500 leading-relaxed">${c.text}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- UI Utilities: Message/Toast System ---
+        function showToast(message) {
+            const toastElement = document.getElementById('play-toast');
+            if (toastElement) {
+                toastElement.innerText = message;
+                toastElement.style.transform = "scale(1.04)";
+                setTimeout(() => {
+                    toastElement.style.transform = "scale(1)";
+                }, 180);
+            }
+        }
+    </script>
+</body>
+</html>
+```
